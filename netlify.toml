@@ -1,0 +1,25 @@
+# Деплой статического зеркала formfix.kz на Netlify
+# См. краткую инструкцию в ответе ассистента или запустите: node scripts/prepare-netlify.mjs
+
+[build]
+  command = "node scripts/prepare-netlify.mjs"
+  publish = "netlify-publish"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Кэш статики (картинки, шрифты)
+[[headers]]
+  for = "/slavyanka/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+[[headers]]
+  for = "/static.insales-cdn.com/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+[[headers]]
+  for = "/served_assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

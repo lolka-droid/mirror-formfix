@@ -1,0 +1,594 @@
+/* Скрываем Insales: быстрый заказ и нативная мини-корзина */
+#insales-quick-checkout-dialog,
+.m-modal.m-modal--checkout {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.widget-type_wt-ff-minicart .minicart-wrapper,
+.widget-type_wt-ff-minicart .wt-ff-minicart-root {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Убираем соцсети/мессенджеры */
+.social-networks,
+.social-list,
+a.messenger-link {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Оставляем только RU: убираем переключатель языка */
+.open-lang,
+.lang-list {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Убираем рассрочки/кредиты/BNPL */
+.bnpl-modal,
+.credit-modal,
+.credit-modal-wrapper,
+.product__credit,
+.js-credit-modal-open {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Блок контактов: оператор без фона — якорим к карточке (.layout__content), не к .content
+   (picture — сосед .content; иначе absolute «плывёт» при зуме и смене сетки) */
+.widget-type_ff-contacts .layout__content {
+  position: relative;
+  isolation: isolate;
+}
+.widget-type_ff-contacts .layout__content .content {
+  position: relative;
+}
+.widget-type_ff-contacts picture.image {
+  position: absolute;
+  right: -4px;
+  bottom: -30px;
+  left: auto;
+  top: auto;
+  width: min(390px, 42%);
+  max-width: min(390px, 42%);
+  height: auto;
+  max-height: min(520px, 75vh);
+  pointer-events: none;
+  z-index: 1;
+}
+.widget-type_ff-contacts picture.image img,
+.widget-type_ff-contacts picture.image source {
+  display: block;
+}
+.widget-type_ff-contacts picture.image img {
+  width: 100%;
+  height: auto;
+  max-height: min(520px, 75vh);
+  object-fit: contain;
+  object-position: bottom right;
+}
+
+@media (max-width: 767px) {
+  .widget-type_ff-contacts picture.image {
+    position: fixed;
+    right: 6px;
+    bottom: max(-30px, env(safe-area-inset-bottom, 0px));
+    width: min(48vw, 210px);
+    max-width: min(48vw, 210px);
+    height: auto;
+    max-height: min(46vh, 520px);
+    z-index: 15;
+  }
+  .widget-type_ff-contacts picture.image img {
+    max-height: min(46vh, 520px);
+    object-position: bottom right;
+  }
+}
+
+/* "Лжескидка": показываем зачёркнутую цену */
+[data-formfix-fake-sale="1"] .card-bottom-price-old,
+[data-formfix-fake-sale="1"] .product__price-old {
+  display: inline !important;
+  opacity: 0.7;
+  text-decoration: line-through;
+}
+
+/* Юр. текст в футере */
+.formfix-legal {
+  margin-top: 18px;
+  font-size: 12px;
+  line-height: 1.45;
+  opacity: 0.8;
+  max-width: 70rem;
+}
+
+/* Кнопка «В корзину» на карточках каталога */
+form.card .formfix-card-add-btn {
+  margin-right: 8px;
+  flex-shrink: 0;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.875rem;
+}
+
+form.card .card-bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Выбор размера/варианта, если тема не вывела кастомные опции */
+.product__variants .formfix-variant-field-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--color-text, #1a3c5e);
+}
+
+.product__variants select.formfix-variant-select-visible {
+  display: block !important;
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid rgba(0, 105, 209, 0.35);
+  border-radius: 8px;
+  background: var(--bg, #fff);
+  color: var(--color-text, #1a1a1a);
+}
+
+/* Попап корзины */
+.formfix-cart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.formfix-cart-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.formfix-cart-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(420px, 100vw);
+  height: 100%;
+  max-height: 100vh;
+  background: var(--bg, #fffbfb);
+  color: var(--color-text, #1a1a1a);
+  box-shadow: -8px 0 32px rgba(23, 72, 137, 0.12);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.28s ease;
+}
+
+.formfix-cart-overlay.is-open .formfix-cart-drawer {
+  transform: translateX(0);
+}
+
+.formfix-cart-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.25rem 0.75rem;
+  border-bottom: 1px solid rgba(0, 105, 209, 0.12);
+}
+
+.formfix-cart-drawer__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.formfix-cart-drawer__title-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0069d1;
+  flex-shrink: 0;
+}
+
+.formfix-cart-drawer__title-icon svg {
+  display: block;
+}
+
+.formfix-cart-drawer__close {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0.35rem;
+  line-height: 0;
+  color: inherit;
+  opacity: 0.75;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.formfix-cart-drawer__close svg {
+  display: block;
+}
+
+.formfix-cart-drawer__close:hover {
+  opacity: 1;
+}
+
+.formfix-cart-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+}
+
+.formfix-cart-drawer__empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  opacity: 0.75;
+}
+
+.formfix-cart-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  font-size: 0.9375rem;
+}
+
+.formfix-cart-line__name {
+  font-weight: 500;
+}
+
+.formfix-cart-line__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.formfix-cart-line__meta {
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+
+.formfix-cart-line__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.formfix-cart-line__controls button {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 105, 209, 0.25);
+  background: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.formfix-cart-line__controls button:hover {
+  border-color: #0069d1;
+  background: #f0f7ff;
+}
+
+.formfix-cart-line__remove {
+  border: none !important;
+  background: transparent !important;
+  color: #c62828;
+  font-size: 0.8125rem !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0.25rem 0 !important;
+}
+
+.formfix-cart-drawer__footer {
+  padding: 1rem 1.25rem 1.5rem;
+  border-top: 1px solid rgba(0, 105, 209, 0.12);
+  background: var(--bg, #fffbfb);
+}
+
+.formfix-cart-drawer__total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.formfix-cart-drawer__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.formfix-cart-drawer__actions .button {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.formfix-cart-drawer__actions .button_ghost {
+  background: transparent;
+  border: 1px solid rgba(0, 105, 209, 0.35);
+  color: var(--color-text, #1a3c5e);
+}
+
+.formfix-cart-drawer__actions .button_ghost:hover {
+  background: rgba(0, 105, 209, 0.06);
+}
+
+
+/* Страница корзины */
+.formfix-cart-page__head {
+  margin-bottom: 1.5rem;
+}
+
+.formfix-cart-page__title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.formfix-cart-page__lead {
+  margin: 0;
+  opacity: 0.85;
+  max-width: 48rem;
+}
+
+.formfix-cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(23, 72, 137, 0.06);
+}
+
+.formfix-cart-table th,
+.formfix-cart-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.formfix-cart-table th {
+  background: #f7f9fc;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.formfix-cart-table tr:last-child td {
+  border-bottom: none;
+}
+
+.formfix-checkout {
+  max-width: 32rem;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(23, 72, 137, 0.06);
+}
+
+.formfix-checkout__title {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.formfix-checkout__field {
+  margin-bottom: 1rem;
+}
+
+.formfix-checkout__label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+.formfix-checkout__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--color-form-controls-bg, #fff);
+}
+
+.formfix-checkout__textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.formfix-checkout__agree .formfix-checkout__check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.formfix-checkout__agree input {
+  margin-top: 0.2rem;
+}
+
+.formfix-checkout__error {
+  color: #c62828;
+  font-size: 0.875rem;
+  margin: 0 0 0.75rem;
+}
+
+.formfix-checkout__submit {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.formfix-checkout__success p {
+  margin: 0 0 1rem;
+}
+
+.formfix-delivery {
+  margin: 0 0 2rem;
+  padding: 1rem 1.15rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(23, 72, 137, 0.06);
+}
+
+.formfix-delivery__title {
+  margin: 0 0 0.45rem;
+  font-size: 1.1rem;
+  color: #174889;
+}
+
+.formfix-delivery__lead {
+  margin: 0 0 0.9rem;
+  font-size: 0.92rem;
+  opacity: 0.9;
+}
+
+.formfix-delivery__logos {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.formfix-delivery__logo {
+  background: #f7f9fc;
+  border: 1px solid rgba(23, 72, 137, 0.1);
+  border-radius: 8px;
+  padding: 0.35rem 0.5rem;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.formfix-delivery__logo img {
+  max-height: 24px;
+  width: auto;
+  display: block;
+}
+
+.formfix-delivery__list {
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.formfix-delivery__list li + li {
+  margin-top: 0.3rem;
+}
+
+.open-cart .cart-empty.is-nonempty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  border-radius: 50%;
+  background: #ffc875;
+  color: #174889;
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+
+.open-cart {
+  position: relative;
+}
+
+/* Fix tofu/rectangles in third-party popup close icons */
+.modal__close,
+.m-modal-close,
+.micromodal-close,
+.js-credit-modal-close {
+  font-family: Arial, Helvetica, sans-serif !important;
+  line-height: 1 !important;
+}
+
+.modal__close::before,
+.m-modal-close::before,
+.micromodal-close::before,
+.js-credit-modal-close::before {
+  content: "X" !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* Fallback for missing insales-icons font */
+.icon.icon-times,
+.icon-times,
+.icon.icon-check,
+.icon-check,
+.icon-arrow-up {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon.icon-times::before,
+.icon-times::before {
+  content: "X" !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.icon.icon-check::before,
+.icon-check::before {
+  content: "✓" !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.icon-arrow-up::before {
+  content: "↑" !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Статичное фото вместо видео-обложки подушки (та же сетка, что у video) */
+.widget-type_ff-media-text .media .formfix-podushki-cover,
+.widget-type_ff-media-text-1 figure.media .formfix-podushki-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  vertical-align: top;
+}
+
+/* Ensure inline SVG icons always render */
+svg {
+  shape-rendering: geometricPrecision;
+}

@@ -1,0 +1,13 @@
+netlify-publish/
+BOT/node_modules/
+BOT/data/*.db
+BOT/.env
+payment-module/BOT/.env
+payment-module/node_modules/
+payment-module/BOT/node_modules/
+**/.env
+*.log
+*.rar
+*.zip
+.DS_Store
+Thumbs.db

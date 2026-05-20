@@ -1,0 +1,11 @@
+{
+  "name": "formfix-payment-module",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun run start-stack.ts",
+    "site": "bun run server.ts",
+    "bot": "bun run index.js",
+    "dev": "bun run start-stack.ts"
+  }
+}

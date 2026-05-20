@@ -1,0 +1,20 @@
+{
+  "name": "antalia-bot",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Telegram-бот для заявок и платежной формы. Автономный модуль для интеграции в другой сайт.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test-lead": "node scripts/send-test-lead.mjs",
+    "test-payment": "node scripts/send-test-payment.mjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.0",
+    "node-telegram-bot-api": "^0.66.0",
+    "sql.js": "^1.11.0"
+  }
+}
